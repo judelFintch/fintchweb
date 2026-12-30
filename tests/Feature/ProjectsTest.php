@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Http\Livewire\PortfolioPage;
+use App\Support\Clients;
 use App\Support\Projects;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -66,6 +67,16 @@ class ProjectsTest extends TestCase
             foreach (array_filter([$project['image'], $project['logo'] ?? null]) as $file) {
                 $this->assertFileExists(public_path('assets/portfolio/'.$file));
             }
+        }
+    }
+
+    public function test_home_page_shows_only_clients_with_a_logo(): void
+    {
+        $home = $this->get('/')->assertOk()->assertSee('assets/clients/mutanda-mining.svg', false);
+
+        foreach (Clients::all() as $client) {
+            $this->assertFileExists(public_path($client['logo']));
+            $home->assertSee('alt="'.$client['name'].'"', false);
         }
     }
 }

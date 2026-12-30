@@ -38,7 +38,14 @@
           </div>
         @endforeach
       </dl>
-      <p class="mt-10 border-t border-gray-200 pt-6 text-base md:text-base"><strong class="text-gray-900">{{ __('Ils nous font confiance :') }}</strong> Mutanda Mining, New Customs Agency, Quin Brandy, Nadia Store, Jenocar SARL, Renaisance Medical Center, Collège Saint Paul, École Bonne Bergère, La Manne des Braves, Prifaco SARL.</p>
+      <h2 class="mt-12 border-t border-gray-200 pt-10 text-2xl font-bold text-gray-900">{{ __('Ils nous font confiance') }}</h2>
+      <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        @foreach($clients as $client)
+          <li class="flex h-32 items-center justify-center rounded-xl border p-4 text-center {{ $client['onBlack'] ? 'border-black bg-black' : 'border-gray-200 bg-white' }}">
+            <img src="{{ asset($client['logo']) }}" alt="{{ $client['name'] }}" loading="lazy" decoding="async" class="h-20 w-full max-w-[160px] object-contain">
+          </li>
+        @endforeach
+      </ul>
     </div>
   </section>
 

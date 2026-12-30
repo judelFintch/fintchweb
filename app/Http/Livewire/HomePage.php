@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire;
 
+use App\Support\Clients;
 use App\Support\Projects;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -16,6 +17,7 @@ class HomePage extends Component
         $projects = Projects::of2026();
 
         return view('frontend.index', [
+            'clients' => Clients::all(),
             'projectCount' => count($projects),
             'featured' => array_slice($projects, 0, 6),
             'others' => array_slice($projects, 6),
