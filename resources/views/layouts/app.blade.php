@@ -30,6 +30,7 @@
 </head>
 
 <body class="overflow-y-auto !overflow-x-hidden">
+  <div data-overlay class="fixed bg-gray-900/60 inset-0 z-40 lg:hidden invisible opacity-0 transition-all ease-linear duration-300"></div>
   @include('partials.nav')
   {{ $slot }}
   @include('partials.footer')

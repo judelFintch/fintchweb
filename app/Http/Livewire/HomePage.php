@@ -2,16 +2,23 @@
 
 namespace App\Http\Livewire;
 
+use App\Support\Projects;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts.app')]
-#[Title('Fintch Web')]
+#[Title('Fintch Web — Logiciels métier et sites web en RDC')]
 class HomePage extends Component
 {
     public function render()
     {
-        return view('frontend.index');
+        $projects = Projects::of2026();
+
+        return view('frontend.index', [
+            'projectCount' => count($projects),
+            'featured' => array_slice($projects, 0, 6),
+            'others' => array_slice($projects, 6),
+        ]);
     }
 }

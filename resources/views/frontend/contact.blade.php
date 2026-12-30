@@ -110,6 +110,8 @@
               @error('message') <p class="mt-1 text-red-500 text-xs">{{ $message }}</p> @enderror
             </div>
 
+            @error('send') <p role="alert" class="text-red-500 text-sm">{{ $message }}</p> @enderror
+
             <button type="submit"
                     class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all duration-200 flex items-center justify-center gap-2">
               <span wire:loading.remove>Envoyer le message</span>

@@ -2,9 +2,12 @@
 
 namespace App\Http\Livewire;
 
+use App\Mail\ContactMessageMail;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Throwable;
 
 #[Layout('layouts.app')]
 #[Title('Contact — Fintch Web')]
@@ -37,7 +40,17 @@ class ContactPage extends Component
     {
         $this->validate();
 
-        // TODO: wire up mail sending (Mail::to(...)->send(...))
+        try {
+            Mail::to(config('mail.admin_address'))->send(
+                new ContactMessageMail($this->name, $this->email, $this->subject, $this->message)
+            );
+        } catch (Throwable $exception) {
+            report($exception);
+
+            $this->addError('send', "Votre message n'a pas pu être envoyé. Réessayez ou contactez-nous par WhatsApp.");
+
+            return;
+        }
 
         $this->reset(['name', 'email', 'subject', 'message']);
         $this->sent = true;

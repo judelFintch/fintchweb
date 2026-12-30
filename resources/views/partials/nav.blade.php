@@ -14,19 +14,19 @@
 
       {{-- Desktop nav --}}
       <div data-nav-bar class="absolute scale-50 origin-top-left invisible top-[calc(100%+8px)]
-        border border-gray-200/60 inset-x-5 sm:inset-x-10 md:inset-x-12 z-50
+        border border-gray-200/60 inset-x-5 sm:inset-x-10 md:inset-x-12 lg:inset-x-0 z-50
         bg-white rounded-2xl p-6 shadow-xl opacity-0 duration-300 ease-linear
-        lg:opacity-100 lg:relative lg:visible lg:flex lg:flex-row lg:gap-10
+        lg:opacity-100 lg:relative lg:visible lg:flex lg:flex-row lg:gap-3 xl:gap-10
         lg:items-center lg:border-none lg:shadow-none lg:scale-100 lg:rounded-none
         lg:p-0 lg:bg-transparent lg:w-full lg:justify-end
         flex flex-col gap-5">
         <ul class="flex flex-col lg:flex-row gap-2 lg:gap-1 text-gray-600 font-medium text-sm">
-          <li><a href="{{ $localePrefix ?: '/' }}" class="block px-4 py-2 rounded-full hover:bg-blue-50 hover:text-blue-600 transition-all duration-200">{{ __('Accueil') }}</a></li>
-          <li><a href="{{ $localePrefix }}/#services" class="block px-4 py-2 rounded-full hover:bg-blue-50 hover:text-blue-600 transition-all duration-200">{{ __('Services') }}</a></li>
-          <li><a href="{{ $localePrefix }}/portfolio" class="block px-4 py-2 rounded-full hover:bg-blue-50 hover:text-blue-600 transition-all duration-200">{{ __('Portfolio') }}</a></li>
-          <li><a href="{{ $localePrefix }}/blog" class="block px-4 py-2 rounded-full hover:bg-blue-50 hover:text-blue-600 transition-all duration-200">{{ __('Blog') }}</a></li>
-          <li><a href="{{ $localePrefix }}/#about" class="block px-4 py-2 rounded-full hover:bg-blue-50 hover:text-blue-600 transition-all duration-200">{{ __('À propos') }}</a></li>
-          <li><a href="{{ $localePrefix }}/#faq" class="block px-4 py-2 rounded-full hover:bg-blue-50 hover:text-blue-600 transition-all duration-200">FAQ</a></li>
+          <li><a href="{{ $localePrefix ?: '/' }}" class="block px-4 lg:px-3 xl:px-4 py-2 rounded-full hover:bg-blue-50 hover:text-blue-600 transition-all duration-200">{{ __('Accueil') }}</a></li>
+          <li><a href="{{ $localePrefix }}/#services" class="block px-4 lg:px-3 xl:px-4 py-2 rounded-full hover:bg-blue-50 hover:text-blue-600 transition-all duration-200">{{ __('Services') }}</a></li>
+          <li><a href="{{ $localePrefix }}/portfolio" class="block px-4 lg:px-3 xl:px-4 py-2 rounded-full hover:bg-blue-50 hover:text-blue-600 transition-all duration-200">{{ __('Réalisations') }}</a></li>
+          <li><a href="{{ $localePrefix }}/blog" class="block px-4 lg:px-3 xl:px-4 py-2 rounded-full hover:bg-blue-50 hover:text-blue-600 transition-all duration-200">{{ __('Blog') }}</a></li>
+          <li><a href="{{ $localePrefix }}/#qualite" class="block px-4 lg:px-3 xl:px-4 py-2 rounded-full hover:bg-blue-50 hover:text-blue-600 transition-all duration-200">{{ __('Qualité') }}</a></li>
+          <li><a href="{{ $localePrefix }}/#faq" class="block px-4 lg:px-3 xl:px-4 py-2 rounded-full hover:bg-blue-50 hover:text-blue-600 transition-all duration-200">FAQ</a></li>
         </ul>
         <div class="flex items-center gap-3">
           <a href="{{ locale_switch_url() }}" class="hidden lg:flex items-center justify-center w-9 h-9 rounded-full border border-gray-200 text-gray-500 hover:border-blue-500 hover:text-blue-600 transition-all text-xs font-bold uppercase" title="{{ app()->getLocale() === 'en' ? 'Français' : 'English' }}">
