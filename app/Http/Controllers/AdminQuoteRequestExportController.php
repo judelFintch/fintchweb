@@ -31,7 +31,7 @@ class AdminQuoteRequestExportController extends Controller
 
             QuoteRequest::latest()->chunk(200, function ($quotes) use ($handle) {
                 foreach ($quotes as $quote) {
-                    fputcsv($handle, [
+                    fputcsv($handle, array_map($this->safeCell(...), [
                         $quote->created_at->format('Y-m-d H:i'),
                         $quote->name,
                         $quote->email,
@@ -44,7 +44,7 @@ class AdminQuoteRequestExportController extends Controller
                         $quote->estimated_amount,
                         $quote->follow_up_at?->format('Y-m-d'),
                         $quote->needs,
-                    ]);
+                    ]));
                 }
             });
 
@@ -52,5 +52,15 @@ class AdminQuoteRequestExportController extends Controller
         }, $filename, [
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
+    }
+
+    /**
+     * Empêche un tableur d'exécuter une formule saisie par un visiteur.
+     */
+    private function safeCell(mixed $value): string
+    {
+        $value = (string) $value;
+
+        return preg_match('/^\s*[=+\-@\t\r]/', $value) ? "'".$value : $value;
     }
 }

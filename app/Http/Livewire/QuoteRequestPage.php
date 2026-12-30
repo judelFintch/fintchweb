@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire;
 
+use App\Http\Livewire\Concerns\LimitsSubmissions;
 use App\Mail\NewQuoteRequestMail;
 use App\Mail\QuoteRequestReceivedMail;
 use App\Models\QuoteRequest;
@@ -15,6 +16,8 @@ use Throwable;
 #[Title('Demande de devis - Fintch Web')]
 class QuoteRequestPage extends Component
 {
+    use LimitsSubmissions;
+
     public string $name = '';
     public string $email = '';
     public string $phone = '';
@@ -43,8 +46,8 @@ class QuoteRequestPage extends Component
         'email.required' => 'Votre adresse email est requise.',
         'email.email' => 'Adresse email invalide.',
         'project_type.required' => 'Choisissez un type de projet.',
-        'needs.required' => 'Decrivez vos besoins.',
-        'needs.min' => 'Ajoutez au moins 20 caracteres pour expliquer votre besoin.',
+        'needs.required' => 'Décrivez vos besoins.',
+        'needs.min' => 'Ajoutez au moins 20 caractères pour expliquer votre besoin.',
     ];
 
     public function mount(): void
@@ -57,7 +60,7 @@ class QuoteRequestPage extends Component
             $this->selected_pack = $pack;
             $this->project_type = $defaults['project_type'];
             $this->budget = $defaults['budget'];
-            $this->needs = $defaults['needs'];
+            $this->needs = __($defaults['needs']);
 
             return;
         }
@@ -77,6 +80,10 @@ class QuoteRequestPage extends Component
     public function submit(): void
     {
         $data = $this->validate();
+
+        if ($this->tooManySubmissions('quote')) {
+            return;
+        }
 
         $quoteRequest = QuoteRequest::create($data);
 

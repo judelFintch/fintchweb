@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire;
 
+use App\Http\Livewire\Concerns\LimitsSubmissions;
 use App\Mail\ContactMessageMail;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Attributes\Layout;
@@ -13,6 +14,8 @@ use Throwable;
 #[Title('Contact — Fintch Web')]
 class ContactPage extends Component
 {
+    use LimitsSubmissions;
+
     public string $name = '';
     public string $email = '';
     public string $subject = '';
@@ -39,6 +42,10 @@ class ContactPage extends Component
     public function send(): void
     {
         $this->validate();
+
+        if ($this->tooManySubmissions('contact')) {
+            return;
+        }
 
         try {
             Mail::to(config('mail.admin_address'))->send(
