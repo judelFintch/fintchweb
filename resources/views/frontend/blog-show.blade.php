@@ -1,43 +1,35 @@
-@php $localePrefix = app()->getLocale() === 'en' ? '/en' : ''; @endphp
+@php
+  $en = app()->getLocale() === 'en';
+  $localePrefix = $en ? '/en' : '';
+@endphp
 <div>
-  <section class="pt-32 pb-16 bg-slate-950 text-white">
-    <div class="mx-auto max-w-3xl px-5 text-center">
-      <span class="inline-block px-4 py-1.5 text-xs font-semibold tracking-widest uppercase text-blue-400 bg-blue-500/10 border border-blue-500/20 rounded-full mb-6">
-        {{ $article['category'] }}
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">{{ $article['title'] }}</h1>
-      <p class="text-white/50 text-sm">{{ $article['read_time'] }} {{ app()->getLocale() === 'en' ? 'read' : 'de lecture' }}</p>
-    </div>
-  </section>
+  <x-page-hero :title="$article['title']" :lead="$article['category'].' · '.$article['read_time'].($en ? ' read' : ' de lecture')" />
 
-  <section class="py-16 bg-white">
-    <div class="mx-auto max-w-2xl px-5">
-      @foreach($article['sections'] as $section)
-        <h2 class="text-2xl font-bold text-gray-900 mt-10 mb-4 first:mt-0">{{ $section['heading'] }}</h2>
-        @foreach($section['paragraphs'] as $paragraph)
-          <p class="text-gray-600 text-sm leading-relaxed mb-4">{{ $paragraph }}</p>
+  <div class="bg-white">
+    <div class="wrap grid gap-10 py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16 lg:py-24">
+      <nav class="self-start lg:sticky lg:top-28" aria-labelledby="sommaire">
+        <h2 id="sommaire" class="text-xl font-bold text-gray-900">{{ $en ? 'In this article' : 'Dans cet article' }}</h2>
+        <ul class="mt-4 border-t border-gray-300 text-base">
+          @foreach($article['sections'] as $section)
+            <li class="border-b border-gray-300"><a href="#partie-{{ $loop->iteration }}" class="block py-3 font-semibold text-gray-700 hover:text-blue-700">{{ $section['heading'] }}</a></li>
+          @endforeach
+        </ul>
+        <a href="{{ $localePrefix }}/blog" class="link mt-6 inline-block">{{ $en ? 'All articles' : 'Tous les articles' }}</a>
+      </nav>
+
+      <article class="max-w-2xl">
+        @foreach($article['sections'] as $section)
+          <h2 id="partie-{{ $loop->iteration }}" class="mb-4 mt-12 scroll-mt-28 text-2xl font-bold leading-tight text-gray-900 first:mt-0 sm:text-3xl">{{ $section['heading'] }}</h2>
+          @foreach($section['paragraphs'] as $paragraph)
+            <p class="mb-5 text-lg leading-relaxed text-gray-700">{{ $paragraph }}</p>
+          @endforeach
         @endforeach
-      @endforeach
-
-      <div class="mt-12 bg-blue-50 border border-blue-100 rounded-2xl p-6 text-center">
-        <h3 class="font-bold text-gray-900 text-lg mb-2">{{ app()->getLocale() === 'en' ? 'Got a project in mind?' : 'Un projet en tête ?' }}</h3>
-        <p class="text-gray-500 text-sm mb-5">
-          @if(app()->getLocale() === 'en')
-            Tell us what you need, we'll get back to you with a clear proposal within 24h.
-          @else
-            Décrivez-nous votre besoin, on vous répond avec une proposition claire sous 24h.
-          @endif
-        </p>
-        <a href="{{ $localePrefix }}/devis" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-full text-sm transition-all">
-          {{ app()->getLocale() === 'en' ? 'Get a free quote' : 'Obtenir un devis gratuit' }}
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
-      </div>
-
-      <a href="{{ $localePrefix }}/blog" class="inline-flex items-center gap-2 text-blue-600 font-semibold text-sm mt-8">
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" transform="rotate(180 12 12)"/></svg>
-        {{ app()->getLocale() === 'en' ? 'All articles' : 'Tous les articles' }}
-      </a>
+      </article>
     </div>
-  </section>
+  </div>
+
+  <x-closing-cta
+    :title="$en ? 'Got a project in mind?' : 'Un projet en tête ?'"
+    :text="$en ? 'Tell us what you need. We’ll get back to you with a clear proposal within 24 business hours.' : 'Décrivez-nous votre besoin. Vous recevez une réponse sous 24 heures ouvrées.'"
+    :label="$en ? 'Get a free quote' : 'Demander un devis gratuit'" />
 </div>

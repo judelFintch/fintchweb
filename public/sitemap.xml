@@ -182,4 +182,18 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://fintchweb.com/confidentialite</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fintchweb.com/confidentialite" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fintchweb.com/en/privacy" />
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://fintchweb.com/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fintchweb.com/confidentialite" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fintchweb.com/en/privacy" />
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>

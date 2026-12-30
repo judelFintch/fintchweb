@@ -8,7 +8,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts.admin')]
-#[Title('Detail devis - Fintch Web')]
+#[Title('Détail du devis - Fintch Web')]
 class AdminQuoteRequestShowPage extends Component
 {
     public QuoteRequest $quoteRequest;

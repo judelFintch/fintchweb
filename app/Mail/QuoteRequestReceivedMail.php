@@ -19,7 +19,7 @@ class QuoteRequestReceivedMail extends Mailable
     public function build(): self
     {
         return $this
-            ->subject('Votre demande de devis a ete recue')
+            ->subject(__('Votre demande de devis a été reçue'))
             ->view('emails.quotes.received-client');
     }
 }

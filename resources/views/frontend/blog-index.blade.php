@@ -1,40 +1,27 @@
-@php $localePrefix = app()->getLocale() === 'en' ? '/en' : ''; @endphp
+@php
+  $en = app()->getLocale() === 'en';
+  $localePrefix = $en ? '/en' : '';
+@endphp
 <div>
-  <section class="pt-32 pb-16 bg-slate-950 text-white">
-    <div class="mx-auto max-w-3xl px-5 text-center">
-      <span class="inline-block px-4 py-1.5 text-xs font-semibold tracking-widest uppercase text-blue-400 bg-blue-500/10 border border-blue-500/20 rounded-full mb-6">
-        Blog
-      </span>
-      <h1 class="text-4xl sm:text-5xl font-bold leading-tight mb-4">
-        {{ app()->getLocale() === 'en' ? 'Practical advice for your project' : 'Conseils pratiques pour votre projet' }}
-      </h1>
-      <p class="text-white/60 text-lg">
-        @if(app()->getLocale() === 'en')
-          Pricing, technical choices, security — concrete articles to help you prepare your site, your software or your installation.
-        @else
-          Prix, choix techniques, sécurité — des articles concrets pour bien préparer votre site, votre logiciel ou votre installation.
-        @endif
-      </p>
+  <x-page-hero
+    :title="$en ? 'Practical advice for your project' : 'Conseils pratiques pour votre projet'"
+    :lead="$en ? 'Pricing, technical choices, security: concrete articles to help you prepare your site, your software or your installation.' : 'Prix, choix techniques, sécurité : des articles concrets pour bien préparer votre site, votre logiciel ou votre installation.'" />
+
+  <section class="bg-white">
+    <div class="wrap grid gap-x-10 gap-y-4 py-16 sm:grid-cols-2 lg:grid-cols-3 lg:py-24">
+      @foreach($articles as $article)
+        <a href="{{ $localePrefix }}/blog/{{ $article['slug'] }}" class="group flex flex-col border-t-2 border-gray-900 pb-12 pt-6 hover:border-blue-700">
+          <p class="text-sm md:text-sm"><span class="font-semibold text-purple-700">{{ $article['category'] }}</span> <span aria-hidden="true">·</span> {{ $article['read_time'] }}</p>
+          <h2 class="mt-2 text-2xl font-bold leading-snug text-gray-900 group-hover:text-blue-700">{{ $article['title'] }}</h2>
+          <p class="mt-3 text-base md:text-base">{{ $article['excerpt'] }}</p>
+          <span class="link mt-4 self-start text-base">{{ $en ? 'Read article' : 'Lire l’article' }}</span>
+        </a>
+      @endforeach
     </div>
   </section>
 
-  <section class="py-16 bg-gray-50 min-h-screen">
-    <div class="mx-auto max-w-5xl px-5 sm:px-10">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        @foreach($articles as $article)
-        <a href="{{ $localePrefix }}/blog/{{ $article['slug'] }}" class="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-          <div class="p-6 flex flex-col flex-1">
-            <span class="text-xs font-bold text-blue-600 uppercase tracking-widest mb-3">{{ $article['category'] }}</span>
-            <h2 class="font-bold text-gray-900 text-lg mb-3 group-hover:text-blue-600 transition-colors">{{ $article['title'] }}</h2>
-            <p class="text-gray-500 text-sm leading-relaxed mb-5 flex-1">{{ $article['excerpt'] }}</p>
-            <span class="inline-flex items-center gap-2 text-xs font-semibold text-blue-600">
-              {{ app()->getLocale() === 'en' ? 'Read article' : "Lire l'article" }} · {{ $article['read_time'] }}
-              <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </span>
-          </div>
-        </a>
-        @endforeach
-      </div>
-    </div>
-  </section>
+  <x-closing-cta
+    :title="$en ? 'Got a project in mind?' : 'Un projet en tête ?'"
+    :text="$en ? 'Tell us what you need. We’ll get back to you with a clear proposal within 24 business hours.' : 'Décrivez-nous votre besoin. Vous recevez une réponse sous 24 heures ouvrées.'"
+    :label="$en ? 'Get a free quote' : 'Demander un devis gratuit'" />
 </div>

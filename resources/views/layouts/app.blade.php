@@ -1,24 +1,28 @@
+@php
+  $title = __($title ?? 'Fintch Web');
+  $description = $description ?? __('Agence digitale spécialisée en développement web, logiciels métier, applications mobiles et installation de caméras de surveillance.');
+@endphp
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ app()->getLocale() }}">
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favico.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
 
-  <title>{{ $title ?? 'Fintch Web' }}</title>
-  <meta name="description" content="{{ $description ?? 'Agence digitale spécialisée en développement web, logiciels métier, applications mobiles et installation de caméras de surveillance.' }}">
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
 
   {{-- Open Graph --}}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Fintch Web" />
-  <meta property="og:title" content="{{ $title ?? 'Fintch Web — Agence digitale' }}" />
-  <meta property="og:description" content="{{ $description ?? 'Agence digitale spécialisée en développement web, logiciels métier, applications mobiles et installation de caméras de surveillance.' }}" />
+  <meta property="og:title" content="{{ $title }}" />
+  <meta property="og:description" content="{{ $description }}" />
   <meta property="og:url" content="{{ url()->current() }}" />
   <meta property="og:image" content="{{ asset('assets/og-image.jpg') }}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{{ $title ?? 'Fintch Web' }}" />
-  <meta name="twitter:description" content="{{ $description ?? 'Développement web, logiciels métier, apps mobiles et installation de caméras de surveillance.' }}" />
+  <meta name="twitter:title" content="{{ $title }}" />
+  <meta name="twitter:description" content="{{ $description }}" />
   <meta name="twitter:image" content="{{ asset('assets/og-image.jpg') }}" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,6 +78,18 @@
         });
       }, { threshold: 0.5 });
       document.querySelectorAll('[data-counter]').forEach(el => cntObs.observe(el));
+    })();
+
+    // Menu mobile : état annoncé, fermeture après un lien d'ancre ou avec Échap
+    (() => {
+      const toggle = document.querySelector('[data-toggle-nav]');
+      const overlay = document.querySelector('[data-overlay]');
+      const isOpen = () => document.body.classList.contains('hidden-scroll');
+      const close = () => { if (isOpen()) overlay.click(); };
+      new MutationObserver(() => toggle.setAttribute('aria-expanded', isOpen()))
+        .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      document.querySelectorAll('[data-nav-bar] a').forEach(a => a.addEventListener('click', close));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { close(); toggle.focus(); } });
     })();
 
     // Copyright year

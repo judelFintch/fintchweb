@@ -48,10 +48,10 @@ class QuoteRequest extends Model
     {
         return [
             self::STATUS_NEW => 'Nouveau',
-            self::STATUS_CONTACTED => 'Qualifie',
+            self::STATUS_CONTACTED => 'Qualifié',
             self::STATUS_DISCUSSION => 'En discussion',
-            self::STATUS_QUOTE_SENT => 'Devis envoye',
-            self::STATUS_ACCEPTED => 'Gagne',
+            self::STATUS_QUOTE_SENT => 'Devis envoyé',
+            self::STATUS_ACCEPTED => 'Gagné',
             self::STATUS_REFUSED => 'Perdu',
         ];
     }
@@ -71,17 +71,17 @@ class QuoteRequest extends Model
             'starter' => [
                 'project_type' => 'site-vitrine',
                 'budget' => '500-1000',
-                'needs' => 'Je suis interesse par le pack Starter pour un site vitrine. Voici mon besoin : ',
+                'needs' => 'Je suis intéressé(e) par le pack Starter pour un site vitrine. Voici mon besoin : ',
             ],
             'pro' => [
                 'project_type' => 'application-web',
                 'budget' => '1000-3000',
-                'needs' => 'Je suis interesse par le pack Pro pour une solution web sur mesure. Voici mon besoin : ',
+                'needs' => 'Je suis intéressé(e) par le pack Pro pour une solution web sur mesure. Voici mon besoin : ',
             ],
             'enterprise' => [
                 'project_type' => 'logiciel-metier',
                 'budget' => 'a-definir',
-                'needs' => 'Je suis interesse par le pack Enterprise pour un projet complexe. Voici mon besoin : ',
+                'needs' => 'Je suis intéressé(e) par le pack Enterprise pour un projet complexe. Voici mon besoin : ',
             ],
         ];
     }
@@ -92,12 +92,12 @@ class QuoteRequest extends Model
             'site-vitrine' => 'Site vitrine',
             'e-commerce' => 'Site e-commerce',
             'application-web' => 'Application web',
-            'logiciel-metier' => 'Logiciel metier',
+            'logiciel-metier' => 'Logiciel métier',
             'emails-professionnels' => 'Emails professionnels',
             'cloud-microsoft-365' => 'Cloud et Microsoft 365',
             'refonte' => 'Refonte de site',
             'maintenance' => 'Maintenance / support',
-            'camera-surveillance' => 'Camera de surveillance',
+            'camera-surveillance' => 'Caméra de surveillance',
             'autre' => 'Autre projet',
         ];
     }
@@ -110,7 +110,7 @@ class QuoteRequest extends Model
             '1000-3000' => '1 000 - 3 000 USD',
             '3000-5000' => '3 000 - 5 000 USD',
             'plus-5000' => 'Plus de 5 000 USD',
-            'a-definir' => 'A definir ensemble',
+            'a-definir' => 'À définir ensemble',
         ];
     }
 
@@ -119,28 +119,28 @@ class QuoteRequest extends Model
         return [
             'urgent' => 'Urgent',
             '1-mois' => 'Dans 1 mois',
-            '2-3-mois' => 'Dans 2 a 3 mois',
+            '2-3-mois' => 'Dans 2 à 3 mois',
             'flexible' => 'Flexible',
         ];
     }
 
     public function getStatusLabelAttribute(): string
     {
-        return self::statuses()[$this->status] ?? $this->status;
+        return self::statuses()[$this->status] ?? (string) $this->status;
     }
 
     public function getProjectTypeLabelAttribute(): string
     {
-        return self::projectTypes()[$this->project_type] ?? $this->project_type;
+        return self::projectTypes()[$this->project_type] ?? (string) $this->project_type;
     }
 
     public function getBudgetLabelAttribute(): string
     {
-        return self::budgets()[$this->budget] ?? $this->budget;
+        return self::budgets()[$this->budget] ?? (string) $this->budget;
     }
 
     public function getDeadlineLabelAttribute(): string
     {
-        return self::deadlines()[$this->deadline] ?? $this->deadline;
+        return self::deadlines()[$this->deadline] ?? (string) $this->deadline;
     }
 }

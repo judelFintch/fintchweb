@@ -30,13 +30,22 @@ class ProjectsTest extends TestCase
         $home = $this->get('/')->assertOk();
         $portfolio = $this->get('/portfolio')->assertOk();
 
-        foreach (['clinicsoft.tech', 'demo.clinicsoft.tech', 'demo.kelasi.tech', 'konta360.fintchweb.com', 'nzela.oriongroupesarl.com', 'afyanibaraka.com', 'kelasi.tech', 'oriongroupesarl.com'] as $domain) {
+        foreach (['mutaconnect.fintchweb.com', 'clinicsoft.tech', 'demo.clinicsoft.tech', 'demo.kelasi.tech', 'konta360.fintchweb.com', 'nzela.oriongroupesarl.com', 'afyanibaraka.com', 'kelasi.tech', 'oriongroupesarl.com'] as $domain) {
             $home->assertSee('href="https://'.$domain.'/"', false);
             $portfolio->assertSee('href="https://'.$domain.'/"', false);
         }
 
         foreach (['drccaremedical.com', 'orioncentredart.com'] as $domain) {
             $portfolio->assertSee('href="https://'.$domain.'/"', false);
+        }
+    }
+
+    public function test_mutaconnect_leads_and_links_its_client(): void
+    {
+        $this->assertSame('MutaConnect', Projects::all()[0]['title']);
+
+        foreach (['/', '/portfolio'] as $url) {
+            $this->get($url)->assertOk()->assertSee('href="https://www.mutandamining.com/fr"', false);
         }
     }
 

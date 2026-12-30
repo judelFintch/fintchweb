@@ -1,34 +1,18 @@
-<div class="min-h-screen flex items-center justify-center px-5 py-12">
-  <div class="w-full max-w-md rounded-xl bg-white border border-slate-200 shadow-sm p-8">
-    <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-blue-600 mb-8">
-      <span aria-hidden="true">&larr;</span>
-      Retour au site
-    </a>
+<div class="flex min-h-screen flex-col bg-blue-700 px-5 py-10">
+  <main class="m-auto w-full max-w-md rounded-2xl bg-white p-8 sm:p-10">
+    <x-logo />
+    <h1 class="mt-8 text-3xl font-bold text-gray-900">Connexion</h1>
+    <p class="mt-2 text-base md:text-base">Accédez aux demandes de devis.</p>
 
-    <h1 class="text-2xl font-bold text-slate-950 mb-2">Connexion admin</h1>
-    <p class="text-sm text-slate-500 mb-7">Accedez au back-office des demandes de devis.</p>
-
-    <form wire:submit.prevent="login" class="space-y-5">
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1.5">Email</label>
-        <input wire:model.live.debounce.300ms="email" type="email" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm">
-        @error('email') <p class="mt-1 text-red-500 text-xs">{{ $message }}</p> @enderror
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1.5">Mot de passe</label>
-        <input wire:model.live.debounce.300ms="password" type="password" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm">
-        @error('password') <p class="mt-1 text-red-500 text-xs">{{ $message }}</p> @enderror
-      </div>
-
-      <label class="flex items-center gap-2 text-sm text-slate-600">
-        <input wire:model.live="remember" type="checkbox" class="rounded border-slate-300">
+    <form wire:submit.prevent="login" class="mt-8 space-y-6" novalidate>
+      <x-field name="email" label="Email" type="email" required autocomplete="username" />
+      <x-field name="password" label="Mot de passe" type="password" required autocomplete="current-password" />
+      <label class="flex min-h-[44px] items-center gap-3 text-base text-gray-800">
+        <input wire:model="remember" type="checkbox" class="h-5 w-5 accent-blue-700">
         Se souvenir de moi
       </label>
-
-      <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold">
-        Se connecter
-      </button>
+      <button type="submit" class="btn btn-blue w-full" wire:loading.attr="disabled" wire:target="login">Se connecter</button>
     </form>
-  </div>
+    <a href="/" class="link mt-8 inline-block">Retour au site</a>
+  </main>
 </div>

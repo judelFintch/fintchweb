@@ -1,103 +1,78 @@
-<div class="min-h-screen">
-  <header class="bg-white border-b border-slate-200">
-    <div class="mx-auto max-w-7xl px-5 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <div>
-        <p class="text-sm text-slate-500">Back-office</p>
-        <h1 class="text-2xl font-bold text-slate-950">Demandes de devis</h1>
-      </div>
-      <div class="flex items-center gap-3">
-        <a href="{{ route('admin.quotes.export') }}" class="px-4 py-2 rounded-lg border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Export CSV</a>
-        <a href="/" class="px-4 py-2 rounded-lg border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">Site</a>
-        <button wire:click="logout" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">Deconnexion</button>
-      </div>
+<div>
+  <header class="border-b border-gray-200 bg-white">
+    <div class="wrap flex flex-wrap items-center justify-between gap-4 py-4">
+      <x-logo />
+      <button type="button" wire:click="logout" class="btn btn-outline">Déconnexion</button>
     </div>
   </header>
 
-  <main class="mx-auto max-w-7xl px-5 py-8">
-    <div class="bg-white border border-slate-200 rounded-xl p-5 mb-6">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="md:col-span-2">
-          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1.5">Recherche</label>
-          <input wire:model.live.debounce.300ms="search" type="search" placeholder="Nom, email, telephone, entreprise ou besoin" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1.5">Statut</label>
-          <select wire:model.live="status" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm bg-white">
-            <option value="">Tous les statuts</option>
-            @foreach($statuses as $value => $label)
-              <option value="{{ $value }}">{{ $label }}</option>
+  <main class="wrap py-10">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <h1 class="text-4xl font-bold text-gray-900">Demandes de devis</h1>
+      <a href="{{ route('admin.quotes.export') }}" class="btn btn-outline">Exporter en CSV</a>
+    </div>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      <div class="md:col-span-2">
+        <label for="search" class="mb-2 block text-base font-semibold">Recherche</label>
+        <input id="search" wire:model.live.debounce.300ms="search" type="search" placeholder="Nom, email, téléphone, entreprise ou besoin" class="field">
+      </div>
+      <div>
+        <label for="status" class="mb-2 block text-base font-semibold">Statut</label>
+        <select id="status" wire:model.live="status" class="field">
+          <option value="">Tous les statuts</option>
+          @foreach($statuses as $value => $label)
+            <option value="{{ $value }}">{{ $label }}</option>
+          @endforeach
+        </select>
+      </div>
+    </div>
+
+    <div class="relative mt-8 overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+      <table class="min-w-full text-left text-base">
+        <thead class="border-b border-gray-300 text-sm text-gray-700">
+          <tr>
+            @foreach(['Client', 'Projet', 'Statut', 'Relance', 'Notification', 'Date'] as $column)
+              <th scope="col" class="px-5 py-4 font-bold">{{ $column }}</th>
             @endforeach
-          </select>
-        </div>
-      </div>
-    </div>
-
-    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
-      <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-slate-200">
-          <thead class="bg-slate-50">
-            <tr>
-              <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-slate-500">Client</th>
-              <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-slate-500">Projet</th>
-              <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-slate-500">Statut</th>
-              <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-slate-500">Relance</th>
-              <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-slate-500">Notification</th>
-              <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-slate-500">Date</th>
-              <th class="px-5 py-3"></th>
+            <th scope="col" class="px-5 py-4"><span class="sr-only">Action</span></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          @forelse($quotes as $quote)
+            <tr class="align-top hover:bg-blue-50">
+              <td class="px-5 py-4">
+                <div class="font-bold text-gray-900">{{ $quote->name }}</div>
+                <div class="text-sm text-gray-600">{{ $quote->email }}</div>
+                @if($quote->phone)<div class="text-sm text-gray-600">{{ $quote->phone }}</div>@endif
+              </td>
+              <td class="px-5 py-4">
+                <div class="font-semibold text-gray-900">{{ $quote->project_type_label }}</div>
+                <div class="text-sm text-gray-600">{{ $quote->budget_label ?: 'Budget non précisé' }}</div>
+                @if($quote->selected_pack)<div class="text-sm font-semibold text-blue-700">Pack {{ \App\Models\QuoteRequest::packs()[$quote->selected_pack] ?? $quote->selected_pack }}</div>@endif
+                @if($quote->estimated_amount)<div class="text-sm text-gray-600">{{ number_format((float) $quote->estimated_amount, 0, ',', ' ') }} USD estimés</div>@endif
+              </td>
+              <td class="px-5 py-4"><x-status-badge :quote="$quote" /></td>
+              <td class="px-5 py-4 text-gray-700">{{ $quote->follow_up_at?->format('d/m/Y') ?? '–' }}</td>
+              <td class="px-5 py-4 font-semibold">
+                @if($quote->notification_failed_at)
+                  <span class="text-red-700">Email échoué</span>
+                @elseif($quote->admin_notified_at)
+                  <span class="text-green-800">Envoyée</span>
+                @else
+                  <span class="text-gray-600">En attente</span>
+                @endif
+              </td>
+              <td class="whitespace-nowrap px-5 py-4 text-gray-700">{{ $quote->created_at->format('d/m/Y H:i') }}</td>
+              <td class="px-5 py-4 text-right"><a href="{{ route('admin.quotes.show', $quote) }}" class="link">Ouvrir<span class="sr-only"> la demande de {{ $quote->name }}</span></a></td>
             </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            @forelse($quotes as $quote)
-              <tr class="hover:bg-slate-50">
-                <td class="px-5 py-4">
-                  <div class="font-semibold text-slate-900">{{ $quote->name }}</div>
-                  <div class="text-sm text-slate-500">{{ $quote->email }}</div>
-                  @if($quote->phone)
-                    <div class="text-xs text-slate-400">{{ $quote->phone }}</div>
-                  @endif
-                </td>
-                <td class="px-5 py-4">
-                  <div class="text-sm font-medium text-slate-800">{{ $quote->project_type_label }}</div>
-                  <div class="text-xs text-slate-500">{{ $quote->budget_label ?: 'Budget non precise' }}</div>
-                  @if($quote->selected_pack)
-                    <div class="text-xs text-blue-600 font-semibold">Pack {{ \App\Models\QuoteRequest::packs()[$quote->selected_pack] ?? $quote->selected_pack }}</div>
-                  @endif
-                  @if($quote->estimated_amount)
-                    <div class="text-xs text-slate-500">{{ number_format((float) $quote->estimated_amount, 0, ',', ' ') }} USD estime</div>
-                  @endif
-                </td>
-                <td class="px-5 py-4">
-                  <span class="inline-flex px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">{{ $quote->status_label }}</span>
-                </td>
-                <td class="px-5 py-4 text-sm text-slate-500">
-                  {{ $quote->follow_up_at ? $quote->follow_up_at->format('d/m/Y') : '-' }}
-                </td>
-                <td class="px-5 py-4 text-sm">
-                  @if($quote->notification_failed_at)
-                    <span class="text-red-600 font-medium">Email echoue</span>
-                  @elseif($quote->admin_notified_at)
-                    <span class="text-green-600 font-medium">Envoye</span>
-                  @else
-                    <span class="text-slate-400">En attente</span>
-                  @endif
-                </td>
-                <td class="px-5 py-4 text-sm text-slate-500">{{ $quote->created_at->format('d/m/Y H:i') }}</td>
-                <td class="px-5 py-4 text-right">
-                  <a href="{{ route('admin.quotes.show', $quote) }}" class="text-sm font-semibold text-blue-600 hover:text-blue-700">Ouvrir</a>
-                </td>
-              </tr>
-            @empty
-              <tr>
-                <td colspan="7" class="px-5 py-12 text-center text-slate-500">Aucune demande trouvee.</td>
-              </tr>
-            @endforelse
-          </tbody>
-        </table>
-      </div>
+          @empty
+            <tr><td colspan="7" class="px-5 py-12 text-center text-gray-700">Aucune demande ne correspond.</td></tr>
+          @endforelse
+        </tbody>
+      </table>
     </div>
 
-    <div class="mt-6">
-      {{ $quotes->links() }}
-    </div>
+    <div class="mt-6">{{ $quotes->links() }}</div>
   </main>
 </div>

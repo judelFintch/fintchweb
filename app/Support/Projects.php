@@ -14,6 +14,13 @@ class Projects
         // Les trois premiers projets sont mis en valeur sur l'accueil.
         return [
             [
+                'title' => 'MutaConnect', 'sector' => 'Mines', 'category' => 'logiciel', 'y2026' => true, 'status' => null,
+                'desc' => 'Le portail intranet de Mutanda Mining, producteur de cuivre et de cobalt au Lualaba : actualités, documents validés, alertes de sécurité, espaces de travail et recrutement, en français et en anglais.',
+                'result' => 'Conçu pour que les employés se connectent avec leur compte d’entreprise habituel.',
+                'tags' => ['Laravel', 'Active Directory', 'SQL Server'], 'image' => 'mutaconnect.webp', 'url' => 'https://mutaconnect.fintchweb.com/',
+                'client' => ['name' => 'Mutanda Mining', 'url' => 'https://www.mutandamining.com/fr'],
+            ],
+            [
                 'title' => 'NZELA', 'sector' => 'Médias', 'category' => 'logiciel', 'y2026' => true, 'status' => 'En développement',
                 'desc' => 'La plateforme de streaming d’Orion Group : films, séries et émissions africaines à la demande, avec un mode économe pour les connexions limitées.',
                 'result' => 'Le lecteur annonce la consommation de données et reprend la lecture là où elle s’est arrêtée.',
@@ -66,12 +73,6 @@ class Projects
                 'desc' => 'La quincaillerie pilotée d’un seul endroit : caisse, magasins, dépôts, achats, transferts et inventaires.',
                 'result' => 'Une vue consolidée du stock dans tous les magasins et dépôts.',
                 'tags' => ['Laravel', 'Livewire', 'Multi-dépôts'], 'image' => 'smarthardware.webp', 'url' => null,
-            ],
-            [
-                'title' => 'Intranet d’entreprise', 'sector' => 'Mines', 'category' => 'logiciel', 'y2026' => true, 'status' => null,
-                'desc' => 'Un portail interne bilingue : actualités, documents validés, alertes, espaces de travail et recrutement.',
-                'result' => 'Les employés se connectent avec leur compte d’entreprise habituel.',
-                'tags' => ['Laravel', 'Active Directory', 'SQL Server'], 'image' => null, 'url' => null,
             ],
             [
                 'title' => 'AsyDec', 'sector' => 'Douane', 'category' => 'logiciel', 'y2026' => true, 'status' => null,

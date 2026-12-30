@@ -1,45 +1,55 @@
+@php
+  $localePrefix = app()->getLocale() === 'en' ? '/en' : '';
+  $quoteUrl = $localePrefix.'/devis?'.http_build_query(['project_type' => $service['project_type'], 'budget' => $service['budget']]);
+@endphp
 <div>
-  <section class="pt-32 pb-16 bg-slate-950 text-white">
-    <div class="mx-auto max-w-4xl px-5 text-center">
-      <span class="inline-block px-4 py-1.5 text-xs font-semibold uppercase text-blue-300 bg-blue-500/10 border border-blue-500/20 rounded-full mb-6">
-        Service Fintch Web
-      </span>
-      <h1 class="text-4xl sm:text-5xl font-bold leading-tight mb-4">{{ $service['title'] }}</h1>
-      <p class="text-white/60 text-lg max-w-2xl mx-auto">{{ $service['summary'] }}</p>
-      <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
-        <a href="/devis?project_type={{ $service['project_type'] }}&budget={{ $service['budget'] }}" class="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-semibold px-7 py-3.5 rounded-full text-sm">
-          Demander un devis
-        </a>
-        <a href="/portfolio" class="inline-flex items-center justify-center border border-white/20 hover:border-white/40 text-white/80 hover:text-white font-semibold px-7 py-3.5 rounded-full text-sm">
-          Voir nos projets
-        </a>
-      </div>
+  <x-page-hero :title="$service['title']" :lead="$service['summary']">
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href="{{ $quoteUrl }}" class="btn btn-white">{{ __('Demander un devis gratuit') }}</a>
+      <a href="{{ $localePrefix }}/portfolio" class="btn btn-line">{{ __('Voir nos réalisations') }}</a>
+    </div>
+  </x-page-hero>
+
+  <section class="bg-white">
+    <div class="wrap grid gap-10 py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16 lg:py-24">
+      <h2 class="text-3xl font-bold leading-tight text-gray-900 sm:text-5xl">{{ __('Ce qui est inclus') }}</h2>
+      <ul class="border-t border-gray-300">
+        @foreach($service['items'] as $item)
+          <li class="flex items-center gap-4 border-b border-gray-300 py-5 text-xl font-bold text-gray-900">
+            <svg class="h-5 w-5 flex-shrink-0 text-blue-700" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            {{ __($item) }}
+          </li>
+        @endforeach
+      </ul>
     </div>
   </section>
 
-  <section class="py-16 bg-white">
-    <div class="mx-auto max-w-5xl px-5 sm:px-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
-      <div class="lg:col-span-2">
-        <h2 class="text-3xl font-bold text-gray-900 mb-5">Ce qui est inclus</h2>
-        <div class="grid sm:grid-cols-2 gap-4">
-          @foreach($service['items'] as $item)
-            <div class="rounded-xl border border-gray-100 bg-gray-50 p-5 flex gap-3">
-              <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
-              </div>
-              <p class="text-sm font-semibold text-gray-700">{{ $item }}</p>
-            </div>
+  @if($projects)
+    <section class="border-t border-gray-200 bg-white">
+      <div class="wrap py-16 lg:py-24">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 class="max-w-2xl text-3xl font-bold leading-tight text-gray-900 sm:text-5xl">{{ __('Nos projets dans ce domaine') }}</h2>
+          <a href="{{ $localePrefix }}/portfolio" class="link">{{ __('Voir toutes les réalisations') }}</a>
+        </div>
+        <div class="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          @foreach($projects as $project)
+            <x-project-card :project="$project" />
           @endforeach
         </div>
       </div>
+    </section>
+  @endif
 
-      <aside class="rounded-xl border border-blue-100 bg-blue-50 p-6 h-fit">
-        <h3 class="font-bold text-gray-900 mb-2">Besoin d'une estimation ?</h3>
-        <p class="text-sm text-gray-600 mb-5">Envoyez-nous vos objectifs, votre delai et vos contraintes. On vous repond avec une proposition claire.</p>
-        <a href="/devis?project_type={{ $service['project_type'] }}&budget={{ $service['budget'] }}" class="block text-center rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-3">
-          Obtenir un devis
-        </a>
-      </aside>
+  <section class="bg-blue-50">
+    <div class="wrap py-16 lg:py-20">
+      <h2 class="text-3xl font-bold leading-tight text-gray-900">{{ __('Nos autres services') }}</h2>
+      <ul class="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+        @foreach($otherServices as $slug => $other)
+          <li class="border-t border-blue-200"><a href="{{ $localePrefix }}/services/{{ $slug }}" class="block py-5 text-xl font-bold text-gray-900 hover:text-blue-700 hover:underline hover:underline-offset-4">{{ __($other['title']) }}</a></li>
+        @endforeach
+      </ul>
     </div>
   </section>
+
+  <x-closing-cta title="Besoin d’une estimation ?" text="Envoyez-nous vos objectifs, votre délai et vos contraintes. Vous recevez une proposition claire." :href="$quoteUrl" />
 </div>

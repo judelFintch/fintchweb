@@ -4,18 +4,19 @@
   <section class="overflow-hidden bg-blue-700 text-white">
     <div class="wrap grid items-center gap-12 py-14 lg:min-h-[640px] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:py-16">
       <div>
-        <h1 class="text-4xl font-bold leading-[1.06] sm:text-5xl xl:text-6xl">Des logiciels et des sites sur lesquels votre activité peut compter</h1>
-        <p class="mt-6 max-w-xl text-lg text-blue-50 lg:max-w-md">Cliniques, écoles, commerces, médias : Fintch Web conçoit, met en ligne et fait évoluer les outils que vos équipes utilisent chaque jour.</p>
+        <h1 class="text-4xl font-bold leading-[1.06] sm:text-5xl xl:text-6xl">{{ __('Des logiciels et des sites sur lesquels votre activité peut compter') }}</h1>
+        <p class="mt-6 max-w-xl text-lg text-blue-50 lg:max-w-md">{{ __('Mines, cliniques, écoles, commerces, médias : Fintch Web conçoit, met en ligne et fait évoluer les outils que vos équipes utilisent chaque jour.') }}</p>
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href="{{ $localePrefix }}/devis" class="btn btn-white">Demander un devis gratuit</a>
-          <a href="#portfolio" class="btn btn-line">Voir les projets 2026</a>
+          <a href="{{ $localePrefix }}/devis" class="btn btn-white">{{ __('Demander un devis gratuit') }}</a>
+          <a href="#portfolio" class="btn btn-line">{{ __('Voir les projets 2026') }}</a>
         </div>
       </div>
       <div class="relative lg:-mr-24 xl:-mr-40">
-        <img src="{{ asset('assets/portfolio/nzela.webp') }}" width="1440" height="900" alt="Accueil de NZELA, plateforme de streaming" class="aspect-[16/9] w-full rounded-xl object-cover object-left-top shadow-2xl shadow-blue-950/50">
+        <p class="mb-4 text-base text-white"><strong>MutaConnect</strong>{{ __(', l’intranet de Mutanda Mining.') }} <a href="https://mutaconnect.fintchweb.com/" target="_blank" rel="noopener" class="font-bold underline">{{ __('Découvrir le portail') }}<span class="sr-only"> {{ __('(nouvel onglet)') }}</span></a></p>
+        <img src="{{ asset('assets/portfolio/mutaconnect.webp') }}" width="1440" height="900" alt="{{ __('Accueil de MutaConnect, portail intranet de Mutanda Mining') }}" class="aspect-[16/9] w-full rounded-xl object-cover object-left-top shadow-2xl shadow-blue-950/50">
         <div class="mt-4 grid grid-cols-2 gap-4 lg:-ml-16">
-          <img src="{{ asset('assets/portfolio/clinicsoft.webp') }}" width="1200" height="750" alt="Modules de ClinicSoft, logiciel de gestion de clinique" class="w-full rounded-xl shadow-2xl shadow-blue-950/50">
-          <img src="{{ asset('assets/portfolio/afya-ni-baraka.webp') }}" width="1200" height="750" alt="Site du Centre Médical Afya ni Baraka" class="w-full rounded-xl shadow-2xl shadow-blue-950/50">
+          <img src="{{ asset('assets/portfolio/nzela.webp') }}" width="1440" height="900" alt="{{ __('Accueil de NZELA, plateforme de streaming') }}" class="w-full rounded-xl shadow-2xl shadow-blue-950/50">
+          <img src="{{ asset('assets/portfolio/clinicsoft.webp') }}" width="1200" height="750" alt="{{ __('Modules de ClinicSoft, logiciel de gestion de clinique') }}" class="w-full rounded-xl shadow-2xl shadow-blue-950/50">
         </div>
       </div>
     </div>
@@ -32,12 +33,12 @@
           ['24 h', 'pour répondre à votre demande'],
         ] as [$figure, $label])
           <div class="flex flex-col-reverse justify-end">
-            <dt class="mt-1 text-base text-gray-600">{{ $label }}</dt>
+            <dt class="mt-1 text-base text-gray-600">{{ __($label) }}</dt>
             <dd class="text-5xl font-bold text-blue-700">{{ $figure }}</dd>
           </div>
         @endforeach
       </dl>
-      <p class="mt-10 border-t border-gray-200 pt-6 text-base md:text-base"><strong class="text-gray-900">Ils nous font confiance :</strong> New Customs Agency, Quin Brandy, Nadia Store, Jenocar SARL, Renaisance Medical Center, Collège Saint Paul, École Bonne Bergère, La Manne des Braves, Prifaco SARL.</p>
+      <p class="mt-10 border-t border-gray-200 pt-6 text-base md:text-base"><strong class="text-gray-900">{{ __('Ils nous font confiance :') }}</strong> Mutanda Mining, New Customs Agency, Quin Brandy, Nadia Store, Jenocar SARL, Renaisance Medical Center, Collège Saint Paul, École Bonne Bergère, La Manne des Braves, Prifaco SARL.</p>
     </div>
   </section>
 
@@ -45,8 +46,8 @@
   <section id="portfolio" class="scroll-mt-20 bg-white">
     <div class="wrap py-16 lg:py-24">
       <div class="flex flex-wrap items-end justify-between gap-6">
-        <h2 class="max-w-2xl text-3xl font-bold leading-tight text-gray-900 sm:text-5xl">Ce que nous avons construit en 2026</h2>
-        <a href="{{ $localePrefix }}/portfolio" class="link">Voir toutes les réalisations</a>
+        <h2 class="max-w-2xl text-3xl font-bold leading-tight text-gray-900 sm:text-5xl">{{ __('Ce que nous avons construit en 2026') }}</h2>
+        <a href="{{ $localePrefix }}/portfolio" class="link">{{ __('Voir toutes les réalisations') }}</a>
       </div>
       <div class="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-6">
         @foreach($featured as $project)
@@ -57,8 +58,8 @@
         @foreach($others as $project)
           <li class="grid gap-x-8 gap-y-1 border-b border-gray-300 py-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)_minmax(0,7fr)] lg:items-baseline">
             <h3 class="text-xl font-bold text-gray-900">{{ $project['title'] }}</h3>
-            <p class="text-sm md:text-base text-gray-600">{{ $project['sector'] }}@if($project['status']) · <span class="font-semibold {{ $project['status'] === 'En service' ? 'text-blue-700' : 'text-purple-700' }}">{{ $project['status'] }}</span>@endif</p>
-            <p class="text-base md:text-base">{{ $project['desc'] }} <x-project-link :project="$project" class="whitespace-nowrap" /></p>
+            <p class="text-sm md:text-base text-gray-600">{{ __($project['sector']) }}@if($project['status']) · <span class="font-semibold {{ $project['status'] === 'En service' ? 'text-blue-700' : 'text-purple-700' }}">{{ __($project['status']) }}</span>@endif</p>
+            <p class="text-base md:text-base">{{ __($project['desc']) }} <x-project-link :project="$project" class="whitespace-nowrap" /></p>
           </li>
         @endforeach
       </ul>
@@ -69,11 +70,11 @@
   <section id="qualite" class="scroll-mt-20 bg-gray-950 text-white">
     <span id="about"></span>
     <div class="wrap py-16 lg:py-24">
-      <h2 class="max-w-3xl text-3xl font-bold leading-tight sm:text-5xl">La qualité, vous pouvez la vérifier dans nos projets</h2>
+      <h2 class="max-w-3xl text-3xl font-bold leading-tight sm:text-5xl">{{ __('La qualité, vous pouvez la vérifier dans nos projets') }}</h2>
       <div class="mt-12 grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
         <div class="self-start rounded-2xl bg-blue-700 p-8 lg:p-10">
           <p class="text-7xl md:text-8xl md:leading-none font-bold text-white">378</p>
-          <p class="mt-4 text-lg text-white">fichiers de tests automatiques contrôlent ClinicSoft. Ils signalent une erreur avant qu’elle n’atteigne la réception, le laboratoire ou la caisse.</p>
+          <p class="mt-4 text-lg text-white">{{ __('fichiers de tests automatiques contrôlent ClinicSoft. Ils signalent une erreur avant qu’elle n’atteigne la réception, le laboratoire ou la caisse.') }}</p>
         </div>
         <dl class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
           @foreach([
@@ -83,8 +84,8 @@
             ['Conçu pour vos conditions réelles', 'Saisie sur téléphone à la guérite, vidéo économe en données : l’outil s’adapte au terrain.'],
           ] as [$title, $text])
             <div class="border-t border-gray-600 pt-5">
-              <dt class="text-xl font-bold">{{ $title }}</dt>
-              <dd class="mt-2 text-base text-gray-300">{{ $text }}</dd>
+              <dt class="text-xl font-bold">{{ __($title) }}</dt>
+              <dd class="mt-2 text-base text-gray-300">{{ __($text) }}</dd>
             </div>
           @endforeach
         </dl>
@@ -95,7 +96,7 @@
   {{-- Services --}}
   <section id="services" class="scroll-mt-20 bg-white">
     <div class="wrap py-16 lg:py-24">
-      <h2 class="max-w-3xl text-3xl font-bold leading-tight text-gray-900 sm:text-5xl">Un seul interlocuteur pour tout votre numérique</h2>
+      <h2 class="max-w-3xl text-3xl font-bold leading-tight text-gray-900 sm:text-5xl">{{ __('Un seul interlocuteur pour tout votre numérique') }}</h2>
       <div class="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         @foreach([
           ['logiciel-metier', 'Logiciels métier et applications', 'Gestion de clinique, d’école, de stock ou de dossiers : un outil construit autour de votre façon de travailler.'],
@@ -106,18 +107,18 @@
           ['cameras-surveillance', 'Caméras de surveillance', 'Installation intérieure et extérieure, vision nocturne et accès à distance.'],
         ] as [$slug, $title, $text])
           <a href="{{ $localePrefix }}/services/{{ $slug }}" class="group flex flex-col border-t-2 border-gray-900 pb-12 pt-6 hover:border-blue-700">
-            <h3 class="text-2xl font-bold text-gray-900 group-hover:text-blue-700">{{ $title }}</h3>
-            <p class="mt-3 text-base md:text-base">{{ $text }}</p>
-            <span class="link mt-4 self-start text-base">Découvrir ce service</span>
+            <h3 class="text-2xl font-bold text-gray-900 group-hover:text-blue-700">{{ __($title) }}</h3>
+            <p class="mt-3 text-base md:text-base">{{ __($text) }}</p>
+            <span class="link mt-4 self-start text-base">{{ __('Découvrir ce service') }}</span>
           </a>
         @endforeach
       </div>
       <div class="mt-4 flex flex-col items-start gap-8 rounded-2xl bg-purple-700 p-8 text-white lg:flex-row lg:items-center lg:justify-between lg:p-12">
         <div class="max-w-3xl">
-          <h3 class="text-2xl font-bold sm:text-3xl">Le service continue après la mise en ligne</h3>
-          <p class="mt-3 text-lg text-white">Mises à jour, sauvegardes, surveillance, corrections et rapport mensuel, que nous ayons créé votre site ou non.</p>
+          <h3 class="text-2xl font-bold sm:text-3xl">{{ __('Le service continue après la mise en ligne') }}</h3>
+          <p class="mt-3 text-lg text-white">{{ __('Mises à jour, sauvegardes, surveillance, corrections et rapport mensuel, que nous ayons créé votre site ou non.') }}</p>
         </div>
-        <a href="{{ $localePrefix }}/services/maintenance" class="btn btn-white">Voir la maintenance</a>
+        <a href="{{ $localePrefix }}/services/maintenance" class="btn btn-white">{{ __('Voir la maintenance') }}</a>
       </div>
     </div>
   </section>
@@ -125,7 +126,7 @@
   {{-- Méthode --}}
   <section class="border-t border-gray-200 bg-white">
     <div class="wrap py-16 lg:py-24">
-      <h2 class="max-w-3xl text-3xl font-bold leading-tight text-gray-900 sm:text-5xl">Vous savez toujours où en est votre projet</h2>
+      <h2 class="max-w-3xl text-3xl font-bold leading-tight text-gray-900 sm:text-5xl">{{ __('Vous savez toujours où en est votre projet') }}</h2>
       <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         @foreach([
           ['Écouter', 'Nous observons votre travail et fixons ensemble les objectifs, le budget et le calendrier.'],
@@ -134,8 +135,8 @@
           ['Accompagner', 'Nous mettons en ligne, formons votre équipe et restons disponibles.'],
         ] as [$title, $text])
           <li class="border-l-4 border-blue-700 pl-5">
-            <h3 class="text-2xl font-bold text-gray-900">{{ $title }}</h3>
-            <p class="mt-2 text-base md:text-base">{{ $text }}</p>
+            <h3 class="text-2xl font-bold text-gray-900">{{ __($title) }}</h3>
+            <p class="mt-2 text-base md:text-base">{{ __($text) }}</p>
           </li>
         @endforeach
       </ol>
@@ -146,8 +147,8 @@
   <section class="bg-blue-50">
     <div class="wrap grid gap-12 py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20 lg:py-24">
       <figure>
-        <blockquote class="text-2xl font-bold leading-snug text-gray-900 sm:text-4xl">« Deux ans de collaboration, et nous sommes constamment impressionnés par la qualité du service. Réactifs, pros et orientés résultats. On recommande sans hésiter. »</blockquote>
-        <figcaption class="mt-6 text-base text-gray-700"><strong class="text-gray-900">Patrick Djamba</strong>, directeur général, <a class="link" href="https://newcustomsagency.com">New Customs Agency</a></figcaption>
+        <blockquote class="text-2xl font-bold leading-snug text-gray-900 sm:text-4xl">{{ __('« Deux ans de collaboration, et nous sommes constamment impressionnés par la qualité du service. Réactifs, pros et orientés résultats. On recommande sans hésiter. »') }}</blockquote>
+        <figcaption class="mt-6 text-base text-gray-700"><strong class="text-gray-900">Patrick Djamba</strong>{{ __(', directeur général,') }} <a class="link" href="https://newcustomsagency.com">New Customs Agency</a></figcaption>
       </figure>
       <div class="space-y-10">
         @foreach([
@@ -155,8 +156,8 @@
           ['Fintch Web a créé un site à la hauteur de notre mission : sobre, élégant et efficace pour présenter notre travail de conservation forestière aux partenaires internationaux.', 'ConsForest Maniema', 'https://consforestmaniema.com'],
         ] as [$quote, $client, $url])
           <figure>
-            <blockquote class="text-lg text-gray-800">« {{ $quote }} »</blockquote>
-            <figcaption class="mt-3 text-base text-gray-700">La direction, <a class="link" href="{{ $url }}">{{ $client }}</a></figcaption>
+            <blockquote class="text-lg text-gray-800">{{ app()->getLocale() === 'en' ? '“'.__($quote).'”' : '« '.$quote.' »' }}</blockquote>
+            <figcaption class="mt-3 text-base text-gray-700">{{ __('La direction,') }} <a class="link" href="{{ $url }}">{{ $client }}</a></figcaption>
           </figure>
         @endforeach
       </div>
@@ -166,7 +167,7 @@
   {{-- Tarifs --}}
   <section id="tarifs" class="scroll-mt-20 bg-white">
     <div class="wrap py-16 lg:py-24">
-      <h2 class="max-w-3xl text-3xl font-bold leading-tight text-gray-900 sm:text-5xl">Un prix annoncé avant de commencer</h2>
+      <h2 class="max-w-3xl text-3xl font-bold leading-tight text-gray-900 sm:text-5xl">{{ __('Un prix annoncé avant de commencer') }}</h2>
       <div class="mt-12 grid gap-6 lg:grid-cols-3">
         @foreach([
           ['starter', 'Starter', '500 $', 'Pour un indépendant ou une petite structure', ['Site vitrine de 5 pages', 'Adapté au téléphone', 'Formulaire de contact', 'Référencement de base'], 'Choisir Starter'],
@@ -176,14 +177,14 @@
           @php $main = $pack === 'pro'; @endphp
           <div class="flex flex-col rounded-2xl p-8 {{ $main ? 'bg-blue-700 text-white' : 'border border-gray-300' }}">
             <h3 class="text-xl font-bold">{{ $name }}</h3>
-            <p class="mt-1 text-base md:text-base {{ $main ? 'text-blue-50' : '' }}">{{ $for }}</p>
-            <p class="mt-6 text-5xl md:text-5xl font-bold {{ $main ? 'text-white' : 'text-gray-900' }}">{{ $price }}</p>
+            <p class="mt-1 text-base md:text-base {{ $main ? 'text-blue-50' : '' }}">{{ __($for) }}</p>
+            <p class="mt-6 text-5xl md:text-5xl font-bold {{ $main ? 'text-white' : 'text-gray-900' }}">{{ __($price) }}</p>
             <ul class="mb-8 mt-6 text-base">
               @foreach($features as $feature)
-                <li class="border-t py-2.5 {{ $main ? 'border-blue-400' : 'border-gray-200 text-gray-700' }}">{{ $feature }}</li>
+                <li class="border-t py-2.5 {{ $main ? 'border-blue-400' : 'border-gray-200 text-gray-700' }}">{{ __($feature) }}</li>
               @endforeach
             </ul>
-            <a href="{{ $localePrefix }}/devis?pack={{ $pack }}" class="btn mt-auto {{ $main ? 'btn-white' : 'btn-blue' }}">{{ $action }}</a>
+            <a href="{{ $localePrefix }}/devis?pack={{ $pack }}" class="btn mt-auto {{ $main ? 'btn-white' : 'btn-blue' }}">{{ __($action) }}</a>
           </div>
         @endforeach
       </div>
@@ -193,7 +194,7 @@
   {{-- Questions --}}
   <section id="faq" class="scroll-mt-20 border-t border-gray-200 bg-white">
     <div class="wrap grid gap-10 py-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16 lg:py-24">
-      <h2 class="text-3xl font-bold leading-tight text-gray-900 sm:text-5xl">Vos questions avant de démarrer</h2>
+      <h2 class="text-3xl font-bold leading-tight text-gray-900 sm:text-5xl">{{ __('Vos questions avant de démarrer') }}</h2>
       <div class="border-t border-gray-300">
         @foreach([
           ['Combien coûte un projet ?', 'Un site vitrine part de 500 $, une application web sur mesure de 1 500 $. Le devis est gratuit et détaillé, sans engagement.'],
@@ -204,10 +205,10 @@
         ] as [$question, $answer])
           <details class="group border-b border-gray-300" @if($loop->first) open @endif>
             <summary class="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-xl font-bold text-gray-900 [&::-webkit-details-marker]:hidden">
-              {{ $question }}
+              {{ __($question) }}
               <svg class="h-5 w-5 flex-shrink-0 text-blue-700 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </summary>
-            <p class="max-w-2xl pb-6 text-base md:text-lg">{{ $answer }}</p>
+            <p class="max-w-2xl pb-6 text-base md:text-lg">{{ __($answer) }}</p>
           </details>
         @endforeach
       </div>
@@ -218,12 +219,12 @@
   <section class="bg-blue-700 text-white">
     <div class="wrap flex flex-col items-start gap-10 py-16 lg:flex-row lg:items-end lg:justify-between lg:py-24">
       <div>
-        <h2 class="max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">Quel travail aimeriez-vous simplifier en premier ?</h2>
-        <p class="mt-5 max-w-2xl text-lg text-blue-50">Décrivez-le en quelques lignes. Vous recevez une réponse sous 24 heures ouvrées.</p>
+        <h2 class="max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">{{ __('Quel travail aimeriez-vous simplifier en premier ?') }}</h2>
+        <p class="mt-5 max-w-2xl text-lg text-blue-50">{{ __('Décrivez-le en quelques lignes. Vous recevez une réponse sous 24 heures ouvrées.') }}</p>
       </div>
       <div class="flex flex-wrap gap-3">
-        <a href="{{ $localePrefix }}/devis" class="btn btn-white">Demander un devis gratuit</a>
-        <a href="{{ whatsapp_url() }}" class="btn btn-line">Écrire sur WhatsApp</a>
+        <a href="{{ $localePrefix }}/devis" class="btn btn-white">{{ __('Demander un devis gratuit') }}</a>
+        <a href="{{ whatsapp_url() }}" class="btn btn-line">{{ __('Écrire sur WhatsApp') }}</a>
       </div>
     </div>
   </section>
